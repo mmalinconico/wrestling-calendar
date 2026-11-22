@@ -5,15 +5,6 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Wrestling Calendar
 BEGIN:VEVENT
-UID:wrestling-aew-full-gear-2026-11-14@mmalinconico.github.io
-DTSTAMP:20260731T221637Z
-DTSTART;VALUE=DATE:20261114
-DTEND;VALUE=DATE:20261115
-SUMMARY:AEW Full Gear
-DESCRIPTION:Network: PPV
-LOCATION:Mortgage Matchup Center\, Phoenix\, Arizona
-END:VEVENT
-BEGIN:VEVENT
 UID:wrestling-wwe-survivor-series-wargames-2026-11-28@mmalinconico.github.i
  o
 DTSTAMP:20260731T221637Z
