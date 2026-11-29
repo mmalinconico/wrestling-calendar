@@ -69,4 +69,22 @@ SUMMARY:AEW Dynasty
 DESCRIPTION:Network: PPV
 LOCATION:Liverpool Arena\, Liverpool\, England
 END:VEVENT
+BEGIN:VEVENT
+UID:wrestling-wwe-elimination-chamber-2027-02-27@mmalinconico.github.io
+DTSTAMP:20261129T132729Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:WWE Elimination Chamber
+DESCRIPTION:Network: ESPN
+LOCATION:Prudential Center\, Newark\, New Jersey
+END:VEVENT
+BEGIN:VEVENT
+UID:wrestling-wwe-tba-2027-06-12@mmalinconico.github.io
+DTSTAMP:20261129T132729Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+SUMMARY:WWE TBA
+DESCRIPTION:Network: ESPN
+LOCATION:Estadio Banorte\, Coyoacán\, Mexico City\, Mexico
+END:VEVENT
 END:VCALENDAR

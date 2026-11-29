@@ -68,5 +68,25 @@
     "promotion": "AEW",
     "uid": "wrestling-aew-dynasty-2027-02-07@mmalinconico.github.io",
     "dtstamp": "20260831T184141Z"
+  },
+  {
+    "name": "Elimination Chamber",
+    "date": "2027-02-27",
+    "venue": "Prudential Center",
+    "city": "Newark, New Jersey",
+    "network": "ESPN",
+    "promotion": "WWE",
+    "uid": "wrestling-wwe-elimination-chamber-2027-02-27@mmalinconico.github.io",
+    "dtstamp": "20261129T132729Z"
+  },
+  {
+    "name": "TBA",
+    "date": "2027-06-12",
+    "venue": "Estadio Banorte",
+    "city": "Coyoacán, Mexico City, Mexico",
+    "network": "ESPN",
+    "promotion": "WWE",
+    "uid": "wrestling-wwe-tba-2027-06-12@mmalinconico.github.io",
+    "dtstamp": "20261129T132729Z"
   }
 ]
