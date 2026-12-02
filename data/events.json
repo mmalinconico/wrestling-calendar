@@ -80,6 +80,16 @@
     "dtstamp": "20261129T132729Z"
   },
   {
+    "name": "Revolution",
+    "date": "2027-04-10",
+    "city": "Inglewood, California",
+    "venue": "SoFi Stadium",
+    "network": "PPV",
+    "promotion": "AEW",
+    "uid": "wrestling-aew-revolution-2027-04-10@mmalinconico.github.io",
+    "dtstamp": "20261202T213809Z"
+  },
+  {
     "name": "TBA",
     "date": "2027-06-12",
     "venue": "Estadio Banorte",
