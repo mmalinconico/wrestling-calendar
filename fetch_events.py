@@ -1609,20 +1609,30 @@ def matching_wwe_aaa_source_events(wwe_event, aaa_event):
     )
 
 
-# Explicitly excluded: the December 15 listing is a regular NXT TV
-# taping, not a standalone WWE/AAA special. Keep the exclusion scoped to
-# these source titles and this date; other Worlds Collide events remain valid.
-EXCLUDED_WEEKLY_TV = {
-    ("2026-12-15", "worlds collide"),
-    ("2026-12-15", "worlds collide: doomsday"),
-}
-
-
-def is_excluded_weekly_tv(event):
-    return (
-        event.get("_source_date") or event.get("date"),
-        normalize_text(event.get("name", "")),
-    ) in EXCLUDED_WEEKLY_TV
+def apply_doomsday_premiere(events):
+    """Use the announced December 16 ESPN premiere, not the taping date."""
+    aliases = {"worlds collide", "worlds collide: doomsday"}
+    dates = {"2026-12-15", "2026-12-16"}
+    events = [
+        event for event in events
+        if not (
+            event.get("promotion") in {"WWE", "WWE/AAA", "AAA", "NXT"}
+            and normalize_text(event.get("name", "")) in aliases
+            and (event.get("_source_date") in dates or event.get("date") in dates)
+        )
+    ]
+    # The announced broadcast is authoritative even if Wikipedia lags.
+    if calendar_today() <= date(2026, 12, 16) + timedelta(days=PAST_EVENT_RETENTION_DAYS):
+        events.append({
+            "name": "Worlds Collide: Doomsday",
+            "promotion": "WWE/AAA",
+            "date": "2026-12-16",
+            "_source_date": "2026-12-15",
+            "venue": "ESPN Wide World of Sports Complex",
+            "city": "Orlando, Florida",
+            "network": "ESPN app / Disney+",
+        })
+    return events
 
 
 def suppress_aaa_duplicates(events):
@@ -1696,11 +1706,6 @@ def guard_upcoming_event_losses(events, previous_events):
         previous_date = parse_stored_date(previous)
         if previous_date is None or previous_date <= today:
             continue
-        # Only the explicitly reviewed weekly-TV listing may be removed.
-        # All other missing future events must still stop publication.
-        if is_excluded_weekly_tv(previous):
-            continue
-
         previous_name = normalize_text(previous.get("name", ""))
         matched = any(
             (
@@ -1765,10 +1770,7 @@ def main():
     events.extend(scrape_aew(previous_events))
     events.extend(scrape_roh(previous_events))
 
-    excluded_weekly_count = sum(is_excluded_weekly_tv(event) for event in events)
-    events = [event for event in events if not is_excluded_weekly_tv(event)]
-    if excluded_weekly_count:
-        print(f"Excluded {excluded_weekly_count} regular TV listing(s)")
+    events = apply_doomsday_premiere(events)
 
     events, suppressed_aaa_count = suppress_aaa_duplicates(events)
     events = deduplicate_events(events)

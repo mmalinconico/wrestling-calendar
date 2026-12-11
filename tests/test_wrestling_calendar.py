@@ -353,39 +353,31 @@ class DateAndSourceRules(unittest.TestCase):
 
 
 class SafetyAndIdentityRules(unittest.TestCase):
-    def test_december_15_weekly_nxt_is_excluded(self):
-        for name, promotion in (
-            ("Worlds Collide", "WWE/AAA"),
-            ("Worlds Collide: Doomsday", "AAA"),
-        ):
-            with self.subTest(name=name):
-                self.assertTrue(f.is_excluded_weekly_tv(
-                    event(name, "2026-12-15", promotion)
-                ))
-        self.assertFalse(f.is_excluded_weekly_tv(
-            event("Worlds Collide", "2027-12-15", "WWE/AAA")
-        ))
-        self.assertFalse(f.is_excluded_weekly_tv(
-            event("Worlds Collide", "2026-12-16", "WWE/AAA")
-        ))
-        self.assertFalse(f.is_excluded_weekly_tv(
-            event("Different Special", "2026-12-15", "NXT")
-        ))
-
-    def test_only_reviewed_weekly_taping_may_disappear(self):
-        previous = [
+    def test_doomsday_premiere_replaces_both_source_aliases(self):
+        rows = [
             event("Worlds Collide", "2026-12-15", "WWE/AAA"),
             event("Worlds Collide: Doomsday", "2026-12-15", "AAA"),
-            event("Survivor Series", "2026-11-28", "WWE"),
+            event("Worlds Collide", "2027-12-15", "WWE/AAA"),
         ]
-        with mock.patch.object(f, "calendar_today",
-                               return_value=date(2026, 11, 4)):
-            f.guard_upcoming_event_losses(
-                [event("Survivor Series", "2026-11-28", "WWE")],
-                previous,
-            )
-            with self.assertRaisesRegex(RuntimeError, "Survivor Series"):
+        with mock.patch.object(f, "calendar_today", return_value=date(2026, 12, 10)):
+            result = f.apply_doomsday_premiere(rows)
+            self.assertEqual(len(result), 2)
+            premiere = result[-1]
+            self.assertEqual(premiere["date"], "2026-12-16")
+            self.assertEqual(premiere["network"], "ESPN app / Disney+")
+            self.assertEqual(premiere["name"], "Worlds Collide: Doomsday")
+            self.assertEqual(premiere["promotion"], "WWE/AAA")
+            self.assertEqual(len(f.apply_doomsday_premiere([])), 1)
+
+    def test_doomsday_retention_and_future_loss_guard(self):
+        with mock.patch.object(f, "calendar_today", return_value=date(2026, 12, 10)):
+            previous = f.apply_doomsday_premiere([])
+            with self.assertRaisesRegex(RuntimeError, "Worlds Collide"):
                 f.guard_upcoming_event_losses([], previous)
+        with mock.patch.object(f, "calendar_today", return_value=date(2026, 12, 23)):
+            self.assertEqual(len(f.apply_doomsday_premiere([])), 1)
+        with mock.patch.object(f, "calendar_today", return_value=date(2026, 12, 24)):
+            self.assertEqual(f.apply_doomsday_premiere([]), [])
 
     def test_missing_one_future_event_blocks_publication(self):
         previous = [event("Crown Jewel"), event("Survivor Series", "2026-11-28")]
