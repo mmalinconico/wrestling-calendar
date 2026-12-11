@@ -33,6 +33,16 @@ DESCRIPTION:Network: ESPN
 LOCATION:RAC Arena\, Perth\, Western Australia\, Australia
 END:VEVENT
 BEGIN:VEVENT
+UID:wrestling-wwe-aaa-worlds-collide-doomsday-2026-12-15@mmalinconico.githu
+ b.io
+DTSTAMP:20261211T031815Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:WWE/AAA Worlds Collide: Doomsday
+DESCRIPTION:Network: ESPN app / Disney+
+LOCATION:ESPN Wide World of Sports Complex\, Orlando\, Florida
+END:VEVENT
+BEGIN:VEVENT
 UID:wrestling-aew-worlds-end-2026-12-19@mmalinconico.github.io
 DTSTAMP:20260927T161920Z
 DTSTART;VALUE=DATE:20261219
