@@ -379,6 +379,28 @@ class SafetyAndIdentityRules(unittest.TestCase):
         with mock.patch.object(f, "calendar_today", return_value=date(2026, 12, 24)):
             self.assertEqual(f.apply_doomsday_premiere([]), [])
 
+    def test_snme_rename_preserves_uid_and_passes_guard(self):
+        old = event("Saturday Night's Main Event: Orlando", "2027-03-06", "WWE", venue="Kia Center")
+        new = event("Saturday Night's Main Event XLVI", "2027-03-06", "WWE", venue="Kia Center")
+        old["uid"] = "existing-snme"
+        with mock.patch.object(f, "calendar_today", return_value=date(2026, 12, 15)):
+            f.guard_upcoming_event_losses([new], [old])
+            f.assign_stable_metadata([new], [old])
+        self.assertEqual(new["uid"], "existing-snme")
+
+    def test_snme_rename_requires_matching_date_venue_and_series(self):
+        old = event("Saturday Night's Main Event: Orlando", "2027-03-06", "WWE", venue="Kia Center")
+        for name, day, venue in [
+            ("Saturday Night's Main Event XLVI", "2027-03-07", "Kia Center"),
+            ("Saturday Night's Main Event XLVI", "2027-03-06", "Other Arena"),
+            ("Royal Rumble", "2027-03-06", "Kia Center"),
+        ]:
+            with self.subTest(name=name, day=day, venue=venue):
+                new = event(name, day, "WWE", venue=venue)
+                with mock.patch.object(f, "calendar_today", return_value=date(2026, 12, 15)):
+                    with self.assertRaisesRegex(RuntimeError, "Unexpected loss"):
+                        f.guard_upcoming_event_losses([new], [old])
+
     def test_missing_one_future_event_blocks_publication(self):
         previous = [event("Crown Jewel"), event("Survivor Series", "2026-11-28")]
         current = [event("Crown Jewel")]
