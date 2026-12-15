@@ -886,6 +886,13 @@ def assign_stable_metadata(events, previous_events):
                 matched = reclassified_candidates[0]
 
         if matched is None:
+            renamed_candidates = available_candidates(
+                lambda previous: matching_snme_rename(previous, event)
+            )
+            if len(renamed_candidates) == 1:
+                matched = renamed_candidates[0]
+
+        if matched is None:
             same_date_candidates = available_candidates(
                 lambda previous: (
                     previous.get("promotion") == event.get("promotion")
@@ -1686,6 +1693,21 @@ def deduplicate_events(events):
 
 
 
+def matching_snme_rename(first, second):
+    """Match WWE SNME title changes only with corroborating date and venue."""
+    if first.get("promotion") != "WWE" or second.get("promotion") != "WWE":
+        return False
+    if not first.get("date") or first.get("date") != second.get("date"):
+        return False
+    venue = normalize_text(first.get("venue", ""))
+    if venue in {"", "tba", "tbd", "to be announced"} or venue != normalize_text(second.get("venue", "")):
+        return False
+    def series_title(event):
+        name = normalize_text(event.get("name", "")).replace("’", "'")
+        return bool(re.fullmatch(r" saturday night's main event(?:\s*:\s*.+|\s+[ivxlcdm]+|\s+\d+)?".strip(), name))
+    return series_title(first) and series_title(second)
+
+
 def guard_upcoming_event_losses(events, previous_events):
     """Fail closed if a previously published future event vanishes.
 
@@ -1710,6 +1732,7 @@ def guard_upcoming_event_losses(events, previous_events):
         matched = any(
             (
                 normalize_text(event.get("name", "")) == previous_name
+                or matching_snme_rename(previous, event)
                 or (
                     previous.get("promotion") == "AAA"
                     and event.get("promotion") == "WWE/AAA"
