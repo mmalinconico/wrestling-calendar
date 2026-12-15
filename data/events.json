@@ -70,6 +70,16 @@
     "dtstamp": "20261129T132729Z"
   },
   {
+    "name": "Saturday Night's Main Event: Orlando",
+    "date": "2027-03-06",
+    "venue": "Kia Center",
+    "city": "Orlando, Florida",
+    "network": "Peacock",
+    "promotion": "WWE",
+    "uid": "wrestling-wwe-saturday-night-s-main-event-orlando-2027-03-06@mmalinconico.github.io",
+    "dtstamp": "20261215T134535Z"
+  },
+  {
     "name": "Revolution",
     "date": "2027-04-10",
     "city": "Inglewood, California",
@@ -78,6 +88,26 @@
     "promotion": "AEW",
     "uid": "wrestling-aew-revolution-2027-04-10@mmalinconico.github.io",
     "dtstamp": "20261202T213809Z"
+  },
+  {
+    "name": "WrestleMania 43 Night 1",
+    "date": "2027-04-10",
+    "venue": "TBA",
+    "city": "Riyadh, Saudi Arabia",
+    "network": "ESPN",
+    "promotion": "WWE",
+    "uid": "wrestling-wwe-wrestlemania-43-night-1-2027-04-10@mmalinconico.github.io",
+    "dtstamp": "20261215T134535Z"
+  },
+  {
+    "name": "WrestleMania 43 Night 2",
+    "date": "2027-04-11",
+    "venue": "TBA",
+    "city": "Riyadh, Saudi Arabia",
+    "network": "ESPN",
+    "promotion": "WWE",
+    "uid": "wrestling-wwe-wrestlemania-43-night-2-2027-04-11@mmalinconico.github.io",
+    "dtstamp": "20261215T134535Z"
   },
   {
     "name": "TBA",

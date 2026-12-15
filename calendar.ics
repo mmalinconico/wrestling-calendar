@@ -70,6 +70,16 @@ DESCRIPTION:Network: ESPN
 LOCATION:Prudential Center\, Newark\, New Jersey
 END:VEVENT
 BEGIN:VEVENT
+UID:wrestling-wwe-saturday-night-s-main-event-orlando-2027-03-06@mmalinconi
+ co.github.io
+DTSTAMP:20261215T134535Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:WWE Saturday Night's Main Event: Orlando
+DESCRIPTION:Network: Peacock
+LOCATION:Kia Center\, Orlando\, Florida
+END:VEVENT
+BEGIN:VEVENT
 UID:wrestling-aew-revolution-2027-04-10@mmalinconico.github.io
 DTSTAMP:20261202T213809Z
 DTSTART;VALUE=DATE:20270410
@@ -77,6 +87,24 @@ DTEND;VALUE=DATE:20270411
 SUMMARY:AEW Revolution
 DESCRIPTION:Network: PPV
 LOCATION:SoFi Stadium\, Inglewood\, California
+END:VEVENT
+BEGIN:VEVENT
+UID:wrestling-wwe-wrestlemania-43-night-1-2027-04-10@mmalinconico.github.io
+DTSTAMP:20261215T134535Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:WWE WrestleMania 43 Night 1
+DESCRIPTION:Network: ESPN
+LOCATION:TBA\, Riyadh\, Saudi Arabia
+END:VEVENT
+BEGIN:VEVENT
+UID:wrestling-wwe-wrestlemania-43-night-2-2027-04-11@mmalinconico.github.io
+DTSTAMP:20261215T134535Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:WWE WrestleMania 43 Night 2
+DESCRIPTION:Network: ESPN
+LOCATION:TBA\, Riyadh\, Saudi Arabia
 END:VEVENT
 BEGIN:VEVENT
 UID:wrestling-wwe-tba-2027-06-12@mmalinconico.github.io
