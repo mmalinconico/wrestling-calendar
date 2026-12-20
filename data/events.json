@@ -1,25 +1,5 @@
 [
   {
-    "name": "TLC: Tables, Ladders & Chairs",
-    "date": "2026-12-12",
-    "venue": "WWE Performance Center",
-    "city": "Orlando, Florida",
-    "network": "The CW",
-    "promotion": "NXT",
-    "uid": "wrestling-nxt-tlc-tables-ladders-chairs-2026-12-12@mmalinconico.github.io",
-    "dtstamp": "20261101T040601Z"
-  },
-  {
-    "name": "Wrestlepalooza",
-    "date": "2026-12-12",
-    "venue": "RAC Arena",
-    "city": "Perth, Western Australia, Australia",
-    "network": "ESPN",
-    "promotion": "WWE",
-    "uid": "wrestling-wwe-wrestlepalooza-2026-12-12@mmalinconico.github.io",
-    "dtstamp": "20260828T040003Z"
-  },
-  {
     "name": "Worlds Collide: Doomsday",
     "promotion": "WWE/AAA",
     "date": "2026-12-16",
