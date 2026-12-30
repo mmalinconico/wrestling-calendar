@@ -15,12 +15,12 @@ LOCATION:State Farm Stadium\, Glendale\, Arizona
 END:VEVENT
 BEGIN:VEVENT
 UID:wrestling-aew-dynasty-2027-02-07@mmalinconico.github.io
-DTSTAMP:20260831T184141Z
+DTSTAMP:20261230T221001Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:AEW Dynasty
 DESCRIPTION:Network: PPV
-LOCATION:Liverpool Arena\, Liverpool\, England
+LOCATION:M&S Bank Arena\, Liverpool\, England
 END:VEVENT
 BEGIN:VEVENT
 UID:wrestling-wwe-elimination-chamber-2027-02-27@mmalinconico.github.io
