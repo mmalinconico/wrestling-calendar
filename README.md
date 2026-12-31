@@ -1,4 +1,4 @@
-# Wrestling Calendar
+# Pro Wrestling PLE/PPV Calendar
 
 An automatically updating iCalendar (`.ics`) subscription for major professional wrestling events.
 
